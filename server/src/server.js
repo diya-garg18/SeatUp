@@ -3,8 +3,8 @@ import app from './app.js';
 
 const { PORT = 5000, MONGODB_URI } = process.env;
 
-if (!MONGODB_URI) {
-  console.error('MONGODB_URI is missing. Add it to server/.env');
+if (!MONGODB_URI || !process.env.JWT_SECRET) {
+  console.error('MONGODB_URI or JWT_SECRET is missing. Add it to server/.env');
   process.exit(1);
 }
 
